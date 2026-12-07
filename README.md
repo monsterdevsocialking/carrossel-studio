@@ -1,41 +1,22 @@
 # Carrossel Studio
 
-Transforma texto em carrosséis editáveis e exportáveis. Aplicação original, gratuita e executada no navegador.
+Aplicação baseada no projeto open-source [Carousel Builder](https://github.com/udbhavcreator-art/carousel-builder), de Sivaji Raja, distribuído sob licença MIT.
 
-## Funcionalidades
+## O que faz
+- Cola um texto e separa os parágrafos por linhas em branco para criar slides.
+- Também aceita o formato `SLIDE 1: Título | Texto`.
+- Edita títulos, textos, alinhamento e tamanho.
+- Escolhe entre 6 temas e altera a cor de destaque.
+- Adiciona imagens de fundo por slide.
+- Exporta slides em PNG individualmente ou num ficheiro ZIP com legenda.
+- Funciona no navegador, sem conta e sem backend.
 
-- Cola texto e separa automaticamente os parágrafos em slides.
-- Divide parágrafos muito longos em blocos menores.
-- Edita etiqueta, título e texto de apoio de cada slide.
-- Reordena, adiciona e remove slides.
-- Quatro temas escuros e três formatos de publicação.
-- Exporta um slide em PNG ou todos num ZIP.
-- Guarda o trabalho apenas no estado da sessão do navegador; não envia texto para servidores.
-- Sem login, backend, API ou créditos.
+## Publicação na Vercel
+Projeto estático. A Vercel pode construir com:
+- Install: `npm install`
+- Build: `npm run build`
+- Output: `dist`
 
-## Executar localmente
-
-Requer Node.js 20 ou superior.
-
-```bash
-npm install
-npm run dev
-```
-
-## Publicar na Vercel
-
-Importa este repositório na Vercel. O framework será detetado como Vite.
-
-- Install command: `npm install`
-- Build command: `npm run build`
-- Output directory: `dist`
-
-Não são necessárias variáveis de ambiente.
-
-## Exportação
-
-Os PNGs são renderizados localmente no navegador e agrupados com JSZip. A exportação padrão gera slides em 1080 × 1350 (Instagram 4:5).
-
-## Licença
-
-MIT.
+## Créditos e licença
+O código-base foi criado por Sivaji Raja: https://github.com/udbhavcreator-art/carousel-builder
+Licença MIT. O aviso de copyright original é mantido no ficheiro LICENSE.
