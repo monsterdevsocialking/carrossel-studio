@@ -63,6 +63,7 @@ function paragraphToSlide(paragraph, index, total) {
 }
 
 function makeSlides(text) {
+  if (!text.trim()) return []
   const paragraphs = text.split(/\n\s*\n/).map(clean).filter(Boolean)
   const pieces = paragraphs.flatMap(p => splitLongParagraph(p))
   const total = Math.max(1, pieces.length)
@@ -73,9 +74,10 @@ function escapeHtml(value = '') {
   return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 }
 
-function createExportNode(slide, index, total, theme) {
+function createExportNode(slide, index, total, theme, format = 'portrait') {
+  const [width, height] = format === 'square' ? [1080, 1080] : format === 'landscape' ? [1920, 1080] : [1080, 1350]
   const node = document.createElement('div')
-  node.style.cssText = `width:1080px;height:1350px;box-sizing:border-box;padding:88px 88px 72px;background:${theme.bg};color:${theme.text};font-family:Manrope,Arial,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden;`
+  node.style.cssText = `width:${width}px;height:${height}px;box-sizing:border-box;padding:88px 88px 72px;background:${theme.bg};color:${theme.text};font-family:Manrope,Arial,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden;`
   node.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;font:700 19px 'DM Sans',Arial,sans-serif;letter-spacing:3px;color:${theme.muted};text-transform:uppercase">
       <span>CARROSSEL STUDIO</span><span style="color:${theme.accent}">●</span>
@@ -152,7 +154,7 @@ export default function App() {
     document.body.appendChild(mount)
     try {
       for (let i = 0; i < slides.length; i++) {
-        const node = createExportNode(slides[i], i, slides.length, theme)
+        const node = createExportNode(slides[i], i, slides.length, theme, format)
         mount.appendChild(node)
         const dataUrl = await toPng(node, { pixelRatio: 1, cacheBust: true })
         folder.file(`slide-${String(i + 1).padStart(2, '0')}.png`, dataUrl.split(',')[1], { base64: true })
@@ -179,7 +181,7 @@ export default function App() {
     if (!current) return
     setExporting(true)
     try {
-      const node = createExportNode(current, active, slides.length, theme)
+      const node = createExportNode(current, active, slides.length, theme, format)
       const mount = document.createElement('div')
       mount.style.cssText = 'position:fixed;left:-20000px;top:0'
       mount.appendChild(node)
